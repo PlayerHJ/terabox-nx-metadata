@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "source": "borntohonk/titledb",
-  "last_attempt_utc": "2026-11-29T02:03:21Z",
+  "last_attempt_utc": "2026-11-29T02:21:38Z",
   "upstream_revision": "00606294d9b0585e09e191dc23a07f25ef29990b",
   "names": 24664,
   "gzip_bytes": 426159,
@@ -11,7 +11,7 @@
   "last_success_window_utc": "2026-11-29T01:00:00Z",
   "attempts": 3,
   "language_priority": "ko-en-ja-v1",
-  "run_url": "https://github.com/PlayerHJ/terabox-nx-metadata/actions/runs/46213969687",
+  "run_url": "https://github.com/PlayerHJ/terabox-nx-metadata/actions/runs/46215405385",
   "metadata_revision": "00606294d9b0585e09e191dc23a07f25ef29990b",
   "metadata_policy": "version-dates-v2",
   "metadata_names": 24664,
