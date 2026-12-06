@@ -1,17 +1,17 @@
 {
   "schema": 1,
   "source": "borntohonk/titledb",
-  "last_attempt_utc": "2026-12-06T05:03:18Z",
+  "last_attempt_utc": "2026-12-06T06:03:23Z",
   "upstream_revision": "a1b51b244b876ad9b5f672c4e93d45aa91fec505",
   "names": 24909,
   "gzip_bytes": 430402,
   "index_sha256": "fceb1c863d8ec921f8310c28ac11ad1f095aa5ba64c31854f3d48b0e2a370b88",
-  "result": "success",
+  "result": "failure",
   "last_success_utc": "2026-12-06T05:03:20Z",
   "last_success_window_utc": "2026-12-06T05:00:00Z",
-  "attempts": 1,
+  "attempts": 3,
   "language_priority": "ko-en-ja-v1",
-  "run_url": "https://github.com/PlayerHJ/terabox-nx-metadata/actions/runs/47611159527",
+  "run_url": "https://github.com/PlayerHJ/terabox-nx-metadata/actions/runs/47615981838",
   "metadata_revision": "a1b51b244b876ad9b5f672c4e93d45aa91fec505",
   "metadata_policy": "version-dates-v2",
   "metadata_names": 24909,
@@ -21,6 +21,5 @@
   "metadata_raw_bytes": 3543924,
   "metadata_sha256": "761c11c30168dd4236145af572e18b77c66ecadcb2cf86b8e2d75087879921e6",
   "game_release_dates": 26404,
-  "changed": false,
-  "metadata_changed": false
+  "error": "Upstream check/build failed; previous successful check is retained. See Actions logs."
 }
