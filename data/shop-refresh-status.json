@@ -1,17 +1,17 @@
 {
   "catalog_sha256": "398dcfb8ec6f817aa39a0b72be84570cf0fa413690c0abd385dced6831f81338",
-  "changed": true,
+  "changed": false,
   "count": 9669,
   "gzip_bytes": 9483103,
-  "last_attempt_utc": "2026-12-08T02:03:24+00:00",
-  "last_success_hour_utc": "2026-12-08T02Z",
-  "last_success_utc": "2026-12-08T02:03:46+00:00",
+  "last_attempt_utc": "2026-12-08T03:03:24+00:00",
+  "last_success_hour_utc": "2026-12-08T03Z",
+  "last_success_utc": "2026-12-08T03:03:35+00:00",
   "official_icons": true,
   "product_policy": "exact-products-v2",
   "raw_bytes": 24216714,
   "result": "success",
   "revisions": {
-    "catalog": "0c6e9aa9b27173ca4dd971bcdddb93d867fb627b",
+    "catalog": "8860b7f341780a25935f74863adf45f90b346d83",
     "statistics": "2ece3e19a09eba60a0368b56ed6fb3d1a999b90a",
     "title_db": "27736860170a136744f0c991a77d5055568fcec8"
   }
