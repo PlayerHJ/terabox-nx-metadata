@@ -3,15 +3,15 @@
   "changed": false,
   "count": 9670,
   "gzip_bytes": 9485211,
-  "last_attempt_utc": "2026-12-09T06:03:24+00:00",
-  "last_success_hour_utc": "2026-12-09T06Z",
-  "last_success_utc": "2026-12-09T06:03:24+00:00",
+  "last_attempt_utc": "2026-12-09T07:03:20+00:00",
+  "last_success_hour_utc": "2026-12-09T07Z",
+  "last_success_utc": "2026-12-09T07:03:31+00:00",
   "official_icons": true,
   "product_policy": "exact-products-v2",
   "raw_bytes": 24221390,
   "result": "success",
   "revisions": {
-    "catalog": "171a8463400e63beea8278374cad2e344f33435c",
+    "catalog": "a0b55f62344d29fc8015bb6a8187c99542de89d3",
     "statistics": "0d11f03407187453724584b344b0a1a4c4791831",
     "title_db": "27736860170a136744f0c991a77d5055568fcec8"
   }
