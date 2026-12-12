@@ -1,15 +1,15 @@
 {
   "catalog_sha256": "61280f51a8f61c1bd30c30a93ccd86d8b5fc71365a22ded9b042c44e3e3df7df",
-  "changed": true,
+  "changed": false,
   "count": 9674,
   "gzip_bytes": 9490640,
-  "last_attempt_utc": "2026-12-12T05:03:21+00:00",
+  "last_attempt_utc": "2026-12-12T06:04:27+00:00",
   "last_success_hour_utc": "2026-12-12T05Z",
   "last_success_utc": "2026-12-12T05:03:31+00:00",
   "official_icons": true,
   "product_policy": "exact-products-v2",
   "raw_bytes": 24232494,
-  "result": "success",
+  "result": "failure",
   "revisions": {
     "catalog": "890a7cbaec555301932f5756cdbf48eaaf6c4673",
     "statistics": "b0d0147d1a2d42d5a78e40838083efd11d6f7c9b",
