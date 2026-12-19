@@ -1,0 +1,24 @@
+{
+  "catalog_sha256": "3fdc456ba5cc4432b8b1706dfada6db37e23f866d89db88057d09a703b88feda",
+  "changed": false,
+  "count": 9677,
+  "feed_bytes": {
+    "shop-catalog.jsonl.gz": [
+      9496499,
+      24243701
+    ]
+  },
+  "gzip_bytes": 9496499,
+  "last_attempt_utc": "2026-12-19T15:03:32+00:00",
+  "last_success_hour_utc": "2026-12-19T15Z",
+  "last_success_utc": "2026-12-19T15:03:32+00:00",
+  "official_icons": true,
+  "product_policy": "exact-products-v2",
+  "raw_bytes": 24243701,
+  "result": "success",
+  "revisions": {
+    "catalog": "4483494b9c0f7edfb26be628253dba9247076170",
+    "statistics": "8b7d89407ce7b7ab06c4b1d07a12005410be9b7a",
+    "title_db": "54b20e196500785f67405220e3d97642227650dc"
+  }
+}

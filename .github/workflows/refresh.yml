@@ -1,0 +1,100 @@
+name: Refresh DLC names
+on:
+  schedule:
+    # Six wake-ups per hour recover a missed trigger. The guard checks upstream
+    # only once in an already successful UTC hour; avoid the top-of-hour minute.
+    - cron: '3,13,23,33,43,53 * * * *'
+  workflow_dispatch:
+    inputs:
+      periodic:
+        description: Use the hourly duplicate guard for an automatic relay
+        type: boolean
+        default: false
+  push:
+    paths:
+      - tools/build_dlc_names.py
+      - tools/build_game_metadata.py
+      - tools/build_shop_catalog.py
+      - tools/refresh_dlc_names.py
+      - tools/hourly_relay.py
+      - tools/feed_health.py
+      - tools/publish_feed.sh
+      - tools/publish_snapshot.py
+      - tools/test_snapshot.py
+      - .github/workflows/refresh.yml
+      - .github/workflows/hourly-relay.yml
+permissions:
+  contents: write
+  actions: write
+env:
+  FEED_REF_CACHE: ${{ github.workspace }}/.feed-refs
+  METADATA_PERIODIC: ${{ inputs.periodic }}
+concurrency:
+  group: dlc-name-index
+  cancel-in-progress: false
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          # A delayed/queued event may point to an old status commit. Read the
+          # latest main after acquiring concurrency, not the triggering SHA.
+          ref: main
+      - name: Check hourly refresh window
+        id: due
+        run: python tools/refresh_dlc_names.py --check-due --metadata-output data/game-metadata.json.gz
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        if: steps.due.outputs.required == 'true'
+        with:
+          python-version: '3.12'
+      - name: Run offline compatibility checks
+        run: |
+          python tools/test_feed_health.py
+          python tools/test_snapshot.py
+      - name: Prepare decoder
+        id: prepare
+        run: |
+          if ! command -v zstd >/dev/null; then
+            sudo apt-get update
+            sudo apt-get install -y zstd
+          fi
+      - name: Check and refresh Korean-first index
+        id: build
+        env:
+          FEED_API_TOKEN: ${{ github.token }}
+        if: steps.due.outputs.required == 'true'
+        run: python tools/refresh_dlc_names.py --metadata-output data/game-metadata.json.gz
+      - name: Check compact Switch catalog
+        id: shop
+        env:
+          FEED_API_TOKEN: ${{ github.token }}
+        if: "!cancelled() && steps.prepare.outcome == 'success'"
+        run: |
+          if [ "$GITHUB_EVENT_NAME" = workflow_dispatch ] && [ "$METADATA_PERIODIC" != true ]; then
+            python tools/build_shop_catalog.py . --manual
+          else
+            python tools/build_shop_catalog.py .
+          fi
+      - name: Verify feed limits and publish changed files together
+        if: always() && !cancelled()
+        env:
+          NAMES: ${{ steps.build.outcome }}
+          SHOP: ${{ steps.shop.outcome }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if [ "$NAMES" = success ]; then
+            REPO_KIB=$(gh api "repos/$GITHUB_REPOSITORY" --jq .size || true)
+            export REPO_KIB
+          fi
+          python tools/feed_health.py "names=$NAMES" "catalog=$SHOP"
+          bash tools/publish_feed.sh "names=$NAMES" "catalog=$SHOP"
+      - name: Report actual refresh result
+        if: always()
+        run: python tools/refresh_dlc_names.py --write-summary
+      - name: Recover an inactive hourly relay
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python tools/hourly_relay.py --ensure

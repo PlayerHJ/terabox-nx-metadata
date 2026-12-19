@@ -1,0 +1,10 @@
+{
+  "feed_bytes": {
+    "shop-metrics.json.gz": [
+      33008,
+      112281
+    ]
+  },
+  "last_success_hour_utc": "2026-12-19T15Z",
+  "metrics_sha256": "97b49ef907dd39f9b658e7d4801948c58d668228d66026998d9139da8490d993"
+}
