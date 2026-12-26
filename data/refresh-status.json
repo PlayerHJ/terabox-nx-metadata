@@ -1,0 +1,37 @@
+{
+  "attempts": 1,
+  "changed": false,
+  "dlc_release_dates": 24993,
+  "feed_bytes": {
+    "dlc-names.json.gz": [
+      429031,
+      1581023
+    ],
+    "game-metadata.json.gz": [
+      831842,
+      3563500
+    ]
+  },
+  "game_release_dates": 26682,
+  "gzip_bytes": 429031,
+  "index_sha256": "f2b4830ece5377391fb75cb02c121b20372b77e7e37f830a4f30a0daaee10b64",
+  "language_priority": "ko-en-ja-v1",
+  "last_attempt_utc": "2026-12-26T21:03:44Z",
+  "last_success_utc": "2026-12-26T21:03:46Z",
+  "last_success_window_utc": "2026-12-26T21:00:00Z",
+  "metadata_changed": false,
+  "metadata_gzip_bytes": 831842,
+  "metadata_names": 25003,
+  "metadata_policy": "version-dates-v2",
+  "metadata_raw_bytes": 3563500,
+  "metadata_revision": "11c08ebf9bbbd50a47bb9bcc5857f4560128a240",
+  "metadata_sha256": "33413919b7fdb7d5ac10343f5a0cda6697ca96864447d197b55839d8ad61d668",
+  "names": 25003,
+  "repository_kib": 10568,
+  "result": "success",
+  "run_url": "https://github.com/PlayerHJ/terabox-nx-metadata/actions/runs/52008297825",
+  "schema": 1,
+  "source": "borntohonk/titledb",
+  "upstream_revision": "11c08ebf9bbbd50a47bb9bcc5857f4560128a240",
+  "version_dates": 14630
+}

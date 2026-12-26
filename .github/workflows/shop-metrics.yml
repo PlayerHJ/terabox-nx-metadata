@@ -1,0 +1,54 @@
+name: Refresh game ratings and completion times
+on:
+  schedule:
+    # Retry a missed or failed refresh within the same UTC hour.
+    - cron: '3,13,23,33,43,53 * * * *'
+  workflow_dispatch:
+    inputs:
+      periodic:
+        description: Use the hourly schedule's duplicate check
+        type: boolean
+        default: false
+permissions:
+  contents: write
+concurrency:
+  group: shop-game-metrics
+  cancel-in-progress: false
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: main
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.12'
+      - name: Prepare Zstandard decoder
+        run: |
+          if ! command -v zstd >/dev/null; then
+            sudo apt-get update
+            sudo apt-get install -y zstd
+          fi
+      - name: Verify title matching and feed format
+        run: python tools/test_shop_metrics.py
+      - name: Refresh game ratings and completion times
+        id: ratings
+        env:
+          IGDB_CLIENT_ID: ${{ secrets.IGDB_CLIENT_ID }}
+          IGDB_CLIENT_SECRET: ${{ secrets.IGDB_CLIENT_SECRET }}
+          SHOP_METRICS_PERIODIC: ${{ github.event_name == 'schedule' || inputs.periodic }}
+        run: |
+          if [ "$SHOP_METRICS_PERIODIC" = true ]; then
+            python tools/build_shop_metrics.py . --periodic
+          else
+            python tools/build_shop_metrics.py .
+          fi
+      - name: Verify limits and publish ratings
+        if: always() && !cancelled()
+        env:
+          RATINGS: ${{ steps.ratings.outcome }}
+        run: |
+          python tools/feed_health.py "metrics=$RATINGS"
+          bash tools/publish_feed.sh "metrics=$RATINGS"
